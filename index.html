@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe de Esfuerzo Biotech - Biodiversal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1B5E20;
+            --primary-light: #2E7D32;
+            --primary-dark: #0D3B12;
+            --secondary: #4CAF50;
+            --accent: #8BC34A;
+            --accent-gold: #C9A227;
+            --earth: #5D4037;
+            --earth-light: #8D6E63;
+            --text-dark: #1A1A1A;
+            --text-medium: #424242;
+            --text-light: #757575;
+            --bg-light: #FAFAFA;
+            --bg-cream: #F5F2EB;
+            --white: #FFFFFF;
+            --border: #E0E0E0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 60px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--white);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .company-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .company-tagline {
+            font-size: 13px;
+            opacity: 0.9;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .header-subtitle {
+            font-size: 20px;
+            opacity: 0.9;
+            max-width: 700px;
+        }
+
+        .header-meta {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .meta-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.7;
+        }
+
+        .meta-value {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        /* Executive Summary */
+        .executive-summary {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 50px;
+            margin-bottom: 50px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary);
+        }
+
+        .executive-summary h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 24px;
+        }
+
+        .conclusion-box {
+            background: linear-gradient(135deg, var(--bg-cream) 0%, #E8F5E9 100%);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 1px solid var(--accent);
+        }
+
+        .conclusion-box p {
+            font-size: 18px;
+            color: var(--primary-dark);
+            font-weight: 500;
+            line-height: 1.7;
+        }
+
+        /* KPI Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .kpi-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 28px;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            border-top: 4px solid var(--secondary);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+
+        .kpi-card:nth-child(2) { border-top-color: var(--accent); }
+        .kpi-card:nth-child(3) { border-top-color: var(--accent-gold); }
+        .kpi-card:nth-child(4) { border-top-color: var(--earth); }
+        .kpi-card:nth-child(5) { border-top-color: var(--primary); }
+        .kpi-card:nth-child(6) { border-top-color: var(--secondary); }
+        .kpi-card:nth-child(7) { border-top-color: var(--accent); }
+        .kpi-card:nth-child(8) { border-top-color: var(--accent-gold); }
+
+        .kpi-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .kpi-label {
+            font-size: 13px;
+            color: var(--text-medium);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Section Styling */
+        .section {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 50px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 36px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--bg-cream);
+        }
+
+        .section-number {
+            width: 48px;
+            height: 48px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--text-dark);
+        }
+
+        .section h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary);
+            margin: 32px 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h3::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            margin: 24px 0;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        thead {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+        }
+
+        th {
+            padding: 16px 20px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tbody tr:hover {
+            background: var(--bg-cream);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .highlight-row {
+            background: #E8F5E9 !important;
+            font-weight: 600;
+        }
+
+        /* Team Cards */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin: 30px 0;
+        }
+
+        .team-card {
+            background: var(--bg-cream);
+            border-radius: 12px;
+            padding: 28px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .team-card h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .team-card .region {
+            font-size: 13px;
+            color: var(--accent-gold);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .team-card .clients {
+            font-size: 14px;
+            color: var(--text-medium);
+            line-height: 1.6;
+        }
+
+        /* Map Visual */
+        .map-container {
+            background: linear-gradient(180deg, #E8F5E9 0%, var(--bg-cream) 100%);
+            border-radius: 12px;
+            padding: 40px;
+            margin: 30px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.4;
+            color: var(--primary-dark);
+        }
+
+        .map-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Results Highlight */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, var(--white) 0%, var(--bg-cream) 100%);
+            border-radius: 16px;
+            padding: 36px;
+            border: 1px solid var(--border);
+        }
+
+        .result-card h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .result-card h4 .icon {
+            font-size: 24px;
+        }
+
+        .result-metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .result-metric:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            font-size: 14px;
+            color: var(--text-medium);
+        }
+
+        .result-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .result-value.positive {
+            color: var(--secondary);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+            margin: 30px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--primary) 0%, var(--accent) 50%, var(--accent-gold) 100%);
+            border-radius: 2px;
+        }
+
+        .timeline-year {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .timeline-year::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 6px;
+            width: 16px;
+            height: 16px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 3px solid var(--white);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .year-label {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .timeline-events {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .timeline-event {
+            background: var(--bg-cream);
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--text-medium);
+            border-left: 3px solid var(--accent);
+        }
+
+        /* Investment Section */
+        .investment-summary {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            border-radius: 16px;
+            padding: 50px;
+            color: var(--white);
+            margin: 40px 0;
+        }
+
+        .investment-summary h3 {
+            color: var(--white);
+            font-size: 28px;
+            margin-bottom: 30px;
+        }
+
+        .investment-summary h3::before {
+            background: var(--accent);
+        }
+
+        .investment-amount {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .investment-label {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .investment-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .investment-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .investment-item .icon {
+            font-size: 20px;
+        }
+
+        .investment-item span {
+            font-size: 15px;
+            opacity: 0.9;
+        }
+
+        /* Conclusion */
+        .conclusion-section {
+            background: linear-gradient(135deg, #E8F5E9 0%, var(--bg-cream) 100%);
+            border-radius: 16px;
+            padding: 50px;
+            border: 2px solid var(--secondary);
+        }
+
+        .conclusion-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 30px;
+        }
+
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .evidence-item {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        .evidence-item .icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .evidence-item h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .evidence-item p {
+            font-size: 13px;
+            color: var(--text-medium);
+        }
+
+        .final-statement {
+            background: var(--primary);
+            color: var(--white);
+            padding: 30px 40px;
+            border-radius: 12px;
+            margin-top: 30px;
+            font-size: 18px;
+            font-weight: 500;
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 40px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer p {
+            opacity: 0.8;
+            font-size: 14px;
+            margin: 8px 0;
+        }
+
+        .footer .company {
+            font-size: 18px;
+            font-weight: 600;
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+            .team-grid { grid-template-columns: repeat(2, 1fr); }
+            .evidence-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .header { padding: 40px 24px; }
+            .header h1 { font-size: 32px; }
+            .main { padding: 30px 20px; }
+            .section { padding: 30px 24px; }
+            .kpi-grid { grid-template-columns: 1fr; }
+            .team-grid { grid-template-columns: 1fr; }
+            .results-grid { grid-template-columns: 1fr; }
+            .evidence-grid { grid-template-columns: 1fr; }
+            .header-meta { flex-direction: column; gap: 20px; }
+            .investment-details { grid-template-columns: 1fr; }
+        }
+
+        /* Print Styles */
+        @media print {
+            .header { background: var(--primary) !important; -webkit-print-color-adjust: exact; }
+            .section { break-inside: avoid; }
+            .kpi-card { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-area">
+                <div class="logo-icon">🌱</div>
+                <div>
+                    <div class="company-name">BIODIVERSAL</div>
+                    <div class="company-tagline">Agricultura Regenerativa</div>
+                </div>
+            </div>
+            <h1>Informe de Esfuerzo e Inversión</h1>
+            <p class="header-subtitle">Documentación completa del esfuerzo técnico, científico, comercial y humano en la línea de negocio Biotech como distribuidor de Green Universe Agriculture en Colombia</p>
+            <div class="header-meta">
+                <div class="meta-item">
+                    <span class="meta-label">Empresa</span>
+                    <span class="meta-value">Biodiversal S.A.S. BIC</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Línea de Negocio</span>
+                    <span class="meta-value">Distribución Biotech</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Período</span>
+                    <span class="meta-value">2023 - 2026</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Fecha del Informe</span>
+                    <span class="meta-value">Marzo 2026</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <!-- Executive Summary -->
+        <div class="executive-summary">
+            <h2>Resumen Ejecutivo</h2>
+            <p style="font-size: 16px; color: var(--text-medium); margin-bottom: 20px;">
+                Este documento presenta la evidencia completa del esfuerzo conjunto realizado por <strong>Biodiversal y Green Universe</strong> en la línea de negocio Biotech para la distribución de tecnología de bioestimulantes en el mercado agrícola colombiano. El trabajo fue realizado con seguimiento continuo, comunicación constante con socios y expectativas razonables basadas en los resultados técnicos positivos obtenidos en campo.
+            </p>
+
+            <div class="conclusion-box">
+                <p><strong>Conclusión Principal:</strong> El esfuerzo fue real, sostenido y profesional. La inversión en recursos humanos, tiempo, desarrollo científico y gestión comercial demuestra un compromiso serio con el posicionamiento de esta tecnología. La decisión de no continuar se fundamenta en los resultados del mercado, no en falta de inversión, dedicación o seguimiento.</p>
+            </div>
+
+            <h3>Cifras Clave del Esfuerzo</h3>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-value">6</div>
+                    <div class="kpi-label">Investigadores de Campo</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value">4</div>
+                    <div class="kpi-label">Regiones de Colombia</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value">20+</div>
+                    <div class="kpi-label">Clientes Documentados</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value">8</div>
+                    <div class="kpi-label">Tipos de Cultivo</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value">375</div>
+                    <div class="kpi-label">Documentos Técnicos</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value">7+</div>
+                    <div class="kpi-label">Protocolos Científicos</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value">~40</div>
+                    <div class="kpi-label">Referencias Científicas</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value">~$435K</div>
+                    <div class="kpi-label">Inversión USD (est.)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 1: Human Resources -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">1</div>
+                <h2>Estructura de Recursos Humanos</h2>
+            </div>
+
+            <h3>Equipo de Investigadores de Campo</h3>
+            <p style="margin-bottom: 24px; color: var(--text-medium);">
+                Biodiversal desplegó un equipo de <strong>6 investigadores de campo</strong> con cobertura geográfica en las principales zonas agrícolas de Colombia:
+            </p>
+
+            <div class="team-grid">
+                <div class="team-card">
+                    <h4>Fredy Villamil</h4>
+                    <div class="region">Cundinamarca</div>
+                    <div class="clients"><strong>Especialización:</strong> Flores, Hortalizas<br><strong>Clientes:</strong> Agromonte, Hortifrut, Eshkol, 2H Herbs, Nalpin Herbs</div>
+                </div>
+                <div class="team-card">
+                    <h4>Jhon Rojas</h4>
+                    <div class="region">Cundinamarca</div>
+                    <div class="clients"><strong>Especialización:</strong> Rosas, Gulupa<br><strong>Clientes:</strong> Singha, Best Farms, Frutas Comerciales, Inverpalmas</div>
+                </div>
+                <div class="team-card">
+                    <h4>Valentina L.</h4>
+                    <div class="region">Antioquia</div>
+                    <div class="clients"><strong>Especialización:</strong> Rosas, Aguacate<br><strong>Clientes:</strong> Flores Sunshine, Cartama</div>
+                </div>
+                <div class="team-card">
+                    <h4>Natalia</h4>
+                    <div class="region">Cundinamarca</div>
+                    <div class="clients"><strong>Especialización:</strong> Rosas (Elite)<br><strong>Clientes:</strong> Elite Flower (4 fincas: La Valentina, El Respiro, Sevilla, El Rubí)</div>
+                </div>
+                <div class="team-card">
+                    <h4>Felix</h4>
+                    <div class="region">Magdalena</div>
+                    <div class="clients"><strong>Especialización:</strong> Banano<br><strong>Clientes:</strong> Corona, Aguas Claras, Iris</div>
+                </div>
+                <div class="team-card">
+                    <h4>Yohana A.</h4>
+                    <div class="region">Urabá</div>
+                    <div class="clients"><strong>Especialización:</strong> Banano<br><strong>Clientes:</strong> Yerbazal</div>
+                </div>
+            </div>
+
+            <h3>Cobertura Geográfica</h3>
+            <div class="map-container">
+                <div class="map-title">Colombia - Cobertura Técnica Biodiversal Biotech</div>
+<pre style="margin: 0;">
+┌─────────────────────────────────────────────────────────────────┐
+│  <strong>MAGDALENA</strong> (Felix)                                              │
+│  └── Banano: Corona, Aguas Claras, Iris                         │
+│                                                                 │
+│  <strong>URABÁ</strong> (Yohana)                                                 │
+│  └── Banano: Yerbazal                                           │
+│                                                                 │
+│  <strong>ANTIOQUIA</strong> (Valentina)                                          │
+│  └── Rosas: Flores Sunshine                                     │
+│  └── Aguacate: Cartama                                          │
+│                                                                 │
+│  <strong>CUNDINAMARCA</strong> (Fredy, Jhon, Natalia)                            │
+│  └── Flores: Elite (4 fincas), Singha, Best Farms               │
+│  └── Clavel: Agromonte, Colibrí                                 │
+│  └── Berries: Hortifrut, Sweet Berries                          │
+│  └── Frutas: Frutas Comerciales (Gulupa)                        │
+│  └── Hortalizas: Eshkol, 2H Herbs, Guapante                     │
+└─────────────────────────────────────────────────────────────────┘
+</pre>
+            </div>
+        </div>
+
+        <!-- Section 2: Client Portfolio -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">2</div>
+                <h2>Portafolio de Clientes y Ensayos</h2>
+            </div>
+
+            <h3>Sector Floricultor (Principal Mercado - 66% del esfuerzo)</h3>
+
+            <h4 style="font-size: 16px; font-weight: 600; color: var(--earth); margin: 24px 0 16px;">ROSAS</h4>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Fincas</th>
+                            <th>Investigador</th>
+                            <th>Documentación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Elite Flower</strong></td>
+                            <td>La Valentina, El Respiro, Sevilla, El Rubí</td>
+                            <td>Natalia</td>
+                            <td>4 bases de datos, evaluaciones fitotoxicidad y vida florero</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Flores Sunshine</strong></td>
+                            <td>Duraznal (Tabio)</td>
+                            <td>Valentina</td>
+                            <td>Artículo científico completo, análisis microbiológicos</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Best Farms</strong></td>
+                            <td>Finca 1 y 2 (Tocancipá)</td>
+                            <td>Jhon</td>
+                            <td>Informe completo con 40% incremento productividad</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Singha</strong></td>
+                            <td>--</td>
+                            <td>Jhon</td>
+                            <td>Propuesta comercial con ROI 283.5%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h4 style="font-size: 16px; font-weight: 600; color: var(--earth); margin: 24px 0 16px;">CLAVEL</h4>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Variedades</th>
+                            <th>Investigador</th>
+                            <th>Resultados</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Agromonte</strong></td>
+                            <td>Don Pedro, Mandalay, Doncel, Minueto</td>
+                            <td>Fredy</td>
+                            <td>Informe 48 páginas, incrementos 10-40% peso raíz</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Colibrí</strong></td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>Evaluación sustratos</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Sector Berries</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Cultivo</th>
+                            <th>Investigador</th>
+                            <th>Documentación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Hortifrut</strong></td>
+                            <td>Arándanos, Frambuesa, Mora</td>
+                            <td>Fredy</td>
+                            <td>Protocolo completo con 9 variables de evaluación</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sweet Berries</strong></td>
+                            <td>Arándanos</td>
+                            <td>Jhon</td>
+                            <td>Ensayo documentado</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Agroadventure</strong></td>
+                            <td>Arándanos</td>
+                            <td>--</td>
+                            <td>Protocolo evaluación</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Sector Banano</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Ubicación</th>
+                            <th>Investigador</th>
+                            <th>Documentación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Corona</strong></td>
+                            <td>Magdalena</td>
+                            <td>Felix</td>
+                            <td>Bases de datos, gráficas, evaluaciones</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Yerbazal</strong></td>
+                            <td>Urabá</td>
+                            <td>Yohana</td>
+                            <td>BD 2025-2026, seguimiento pesos</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Aguas Claras</strong></td>
+                            <td>Magdalena</td>
+                            <td>Felix</td>
+                            <td>Datos fincas T0 y T1</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Iris</strong></td>
+                            <td>Magdalena</td>
+                            <td>Felix</td>
+                            <td>Embolses y drench</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Otros Cultivos</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cultivo</th>
+                            <th>Cliente</th>
+                            <th>Investigador</th>
+                            <th>Documentación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Gulupa</strong></td>
+                            <td>Frutas Comerciales</td>
+                            <td>Jhon</td>
+                            <td>Informe 13 páginas, +15% altura, +28% entrenudos</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Aguacate</strong></td>
+                            <td>Cartama</td>
+                            <td>Valentina</td>
+                            <td>Protocolo vivero</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lechuga</strong></td>
+                            <td>Guapante</td>
+                            <td>--</td>
+                            <td>Informe resultados</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hierbas</strong></td>
+                            <td>Eshkol, 2H Herbs, Nalpin</td>
+                            <td>Fredy</td>
+                            <td>Bases de datos</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tomate</strong></td>
+                            <td>Fómeque</td>
+                            <td>Fredy</td>
+                            <td>Base de datos</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Section 3: Scientific Evidence -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">3</div>
+                <h2>Evidencia Científica y Técnica</h2>
+            </div>
+
+            <h3>Artículo Científico Publicable</h3>
+            <div class="result-card" style="background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%); border: 2px solid var(--secondary);">
+                <h4><span class="icon">📄</span> "Respuesta a la aplicación de Bioestimulantes en el cultivo de Rosas"</h4>
+                <p style="margin-bottom: 16px; color: var(--text-medium);"><strong>Autor:</strong> Fredy Sebastian Villamil Tovar | <strong>Ubicación:</strong> Finca Duraznal, Tabio, Cundinamarca</p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                    <div>
+                        <h5 style="font-size: 14px; font-weight: 600; color: var(--primary); margin-bottom: 12px;">Metodología Científica Rigurosa</h5>
+                        <ul style="font-size: 14px; color: var(--text-medium); padding-left: 20px;">
+                            <li>Diseño experimental: Completamente aleatorizado (DCA)</li>
+                            <li>Unidades experimentales: 180 camas (5,760 m²)</li>
+                            <li>Muestra por tratamiento: 30 camas piloto</li>
+                            <li>Tratamientos evaluados: 6 (5 bioestimulantes + testigo)</li>
+                            <li>Variables medidas: 12+ parámetros</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 style="font-size: 14px; font-weight: 600; color: var(--primary); margin-bottom: 12px;">Análisis Realizados</h5>
+                        <ul style="font-size: 14px; color: var(--text-medium); padding-left: 20px;">
+                            <li>Análisis fisicoquímico de suelos (2 muestreos)</li>
+                            <li>Análisis microbiológico rizosférico</li>
+                            <li>Análisis foliar (2 momentos)</li>
+                            <li>Evaluación de producción (temporada completa)</li>
+                            <li>Conteo de basales y brotes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h4 style="font-size: 16px; font-weight: 600; color: var(--primary); margin: 32px 0 20px;">Resultados Documentados - Artículo Científico</h4>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Variable</th>
+                            <th>Unigreen S vs Testigo</th>
+                            <th>Significancia</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="highlight-row">
+                            <td><strong>Producción (temporada valentinos)</strong></td>
+                            <td><strong>+17.1%</strong></td>
+                            <td>Estadísticamente significativo</td>
+                        </tr>
+                        <tr>
+                            <td>Tallos adicionales</td>
+                            <td>+6,000 flores</td>
+                            <td>--</td>
+                        </tr>
+                        <tr>
+                            <td>Fósforo disponible (suelo)</td>
+                            <td>+132%</td>
+                            <td>Análisis Agrilab</td>
+                        </tr>
+                        <tr>
+                            <td>Nitrógeno nítrico</td>
+                            <td>+59.4%</td>
+                            <td>Análisis Agrilab</td>
+                        </tr>
+                        <tr>
+                            <td>Materia orgánica</td>
+                            <td>+20.9%</td>
+                            <td>--</td>
+                        </tr>
+                        <tr>
+                            <td>Colonización Bacillus sp.</td>
+                            <td>1×10⁶ UFC (vs 0 testigo)</td>
+                            <td>Laboratorio UTADEO</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p style="text-align: center; margin-top: 20px; padding: 16px; background: var(--bg-cream); border-radius: 8px; color: var(--primary); font-weight: 600;">
+                📚 Referencias bibliográficas citadas: <strong>~40 fuentes científicas internacionales</strong>
+            </p>
+
+            <h3>Ensayo Best Farms - Resultados Cuantificados</h3>
+            <p style="margin-bottom: 20px; color: var(--text-medium);">
+                <strong>Ubicación:</strong> Tocancipá, Cundinamarca | <strong>Variedad:</strong> Freedom (Rosa) | <strong>Período:</strong> Noviembre 2024 - Febrero 2025 (8 aplicaciones)
+            </p>
+
+            <div class="results-grid">
+                <div class="result-card">
+                    <h4><span class="icon">🌹</span> Best Farms 1</h4>
+                    <div class="result-metric">
+                        <span class="result-label">Incremento productividad</span>
+                        <span class="result-value positive">+8%</span>
+                    </div>
+                    <div class="result-metric">
+                        <span class="result-label">Incremento basales</span>
+                        <span class="result-value positive">+46%</span>
+                    </div>
+                    <div class="result-metric">
+                        <span class="result-label">Incremento diámetro tallo</span>
+                        <span class="result-value positive">+12%</span>
+                    </div>
+                    <div class="result-metric">
+                        <span class="result-label">Beneficio neto/Ha</span>
+                        <span class="result-value">$1,233 USD</span>
+                    </div>
+                    <div class="result-metric">
+                        <span class="result-label">Relación beneficio-costo</span>
+                        <span class="result-value">4%</span>
+                    </div>
+                </div>
+                <div class="result-card">
+                    <h4><span class="icon">🌹</span> Best Farms 2</h4>
+                    <div class="result-metric">
+                        <span class="result-label">Incremento productividad</span>
+                        <span class="result-value positive">+40%</span>
+                    </div>
+                    <div class="result-metric">
+                        <span class="result-label">Incremento basales</span>
+                        <span class="result-value positive">+30%</span>
+                    </div>
+                    <div class="result-metric">
+                        <span class="result-label">Incremento diámetro tallo</span>
+                        <span class="result-value positive">+9%</span>
+                    </div>
+                    <div class="result-metric">
+                        <span class="result-label">Beneficio neto/Ha</span>
+                        <span class="result-value">$6,702 USD</span>
+                    </div>
+                    <div class="result-metric">
+                        <span class="result-label">Relación beneficio-costo</span>
+                        <span class="result-value positive">35%</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Protocolos Científicos Desarrollados</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Protocolo</th>
+                            <th>Cultivos</th>
+                            <th>Variables Evaluadas</th>
+                            <th>Metodologías Especiales</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Clavel (Agromonte)</strong></td>
+                            <td>Clavel de corte</td>
+                            <td>10+ parámetros</td>
+                            <td>Cámara húmeda, viaje simulado, vida en florero</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Berries (Hortifrut)</strong></td>
+                            <td>Arándano, Frambuesa, Mora</td>
+                            <td>Producción, calidad, Brix, firmeza</td>
+                            <td>Incidencia Botrytis, durabilidad poscosecha</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Rosas</strong></td>
+                            <td>Rosa de exportación</td>
+                            <td>Fenología, basales, calidad</td>
+                            <td>Análisis microbiológico, fisicoquímico, foliar</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Banano</strong></td>
+                            <td>Banano de exportación</td>
+                            <td>Peso racimo, embolse</td>
+                            <td>Drench, evaluación corona</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Gulupa</strong></td>
+                            <td>Passiflora</td>
+                            <td>Altura, entrenudos, diámetro</td>
+                            <td>Floración, fructificación</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Section 4: Commercial Development -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">4</div>
+                <h2>Desarrollo Comercial</h2>
+            </div>
+
+            <h3>Propuesta Comercial SINGHA - Análisis de Rentabilidad</h3>
+            <div class="result-card" style="border: 2px solid var(--accent-gold);">
+                <h4><span class="icon">💰</span> Rosa de Exportación - ROI Documentado</h4>
+
+                <div class="table-container" style="margin-top: 20px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Concepto</th>
+                                <th>Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Producción base</td>
+                                <td>1,450,000 tallos/Ha/año</td>
+                            </tr>
+                            <tr>
+                                <td>Incremento esperado</td>
+                                <td>+5%</td>
+                            </tr>
+                            <tr>
+                                <td>Tallos adicionales</td>
+                                <td>72,500/Ha/año</td>
+                            </tr>
+                            <tr>
+                                <td>Ingreso bruto adicional</td>
+                                <td>$73,080,000 COP/Ha/año</td>
+                            </tr>
+                            <tr>
+                                <td>Inversión programa completo</td>
+                                <td>$25,777,440 COP/Ha/año</td>
+                            </tr>
+                            <tr class="highlight-row">
+                                <td><strong>Utilidad neta incremental</strong></td>
+                                <td><strong>$47,302,560 COP/Ha/año</strong></td>
+                            </tr>
+                            <tr class="highlight-row">
+                                <td><strong>ROI del programa</strong></td>
+                                <td><strong style="color: var(--secondary); font-size: 24px;">283.5%</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <h3>Protocolos de Aplicación Comercial</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Dosis</th>
+                            <th>Frecuencia</th>
+                            <th>Forma de Aplicación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Unigreen S</strong></td>
+                            <td>1-2 kg/ha</td>
+                            <td>Quincenal</td>
+                            <td>Fertirriego / Drench</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Unigreen Cropamine</strong></td>
+                            <td>1-2 kg/ha</td>
+                            <td>Quincenal</td>
+                            <td>Fertirriego / Drench</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Unigreen F</strong></td>
+                            <td>200 g/ha</td>
+                            <td>Semanal</td>
+                            <td>Foliar</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Section 5: Documentation -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">5</div>
+                <h2>Documentación Generada</h2>
+            </div>
+
+            <h3>Inventario de Archivos Técnicos</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tipo de Archivo</th>
+                            <th>Cantidad</th>
+                            <th>Peso Aproximado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>📄 PDFs (Informes, presentaciones)</td>
+                            <td>61</td>
+                            <td>~500 MB</td>
+                        </tr>
+                        <tr>
+                            <td>📝 DOCX (Protocolos, propuestas)</td>
+                            <td>47</td>
+                            <td>~150 MB</td>
+                        </tr>
+                        <tr>
+                            <td>📊 XLSX (Bases de datos, análisis)</td>
+                            <td>137</td>
+                            <td>~50 MB</td>
+                        </tr>
+                        <tr>
+                            <td>📷 Media (Fotos, videos de campo)</td>
+                            <td>130+</td>
+                            <td>~1.3 GB</td>
+                        </tr>
+                        <tr class="highlight-row">
+                            <td><strong>TOTAL</strong></td>
+                            <td><strong>375 archivos</strong></td>
+                            <td><strong>2.0 GB</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Tipos de Documentación Producida</h3>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px;">
+                <div style="background: var(--bg-cream); padding: 20px; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 28px; margin-bottom: 8px;">📋</div>
+                    <div style="font-size: 13px; font-weight: 600; color: var(--primary);">Protocolos de Evaluación</div>
+                </div>
+                <div style="background: var(--bg-cream); padding: 20px; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 28px; margin-bottom: 8px;">📊</div>
+                    <div style="font-size: 13px; font-weight: 600; color: var(--primary);">Bases de Datos</div>
+                </div>
+                <div style="background: var(--bg-cream); padding: 20px; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 28px; margin-bottom: 8px;">📈</div>
+                    <div style="font-size: 13px; font-weight: 600; color: var(--primary);">Informes de Resultados</div>
+                </div>
+                <div style="background: var(--bg-cream); padding: 20px; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 28px; margin-bottom: 8px;">🔬</div>
+                    <div style="font-size: 13px; font-weight: 600; color: var(--primary);">Análisis de Laboratorio</div>
+                </div>
+                <div style="background: var(--bg-cream); padding: 20px; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 28px; margin-bottom: 8px;">💼</div>
+                    <div style="font-size: 13px; font-weight: 600; color: var(--primary);">Propuestas Comerciales</div>
+                </div>
+                <div style="background: var(--bg-cream); padding: 20px; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 28px; margin-bottom: 8px;">📄</div>
+                    <div style="font-size: 13px; font-weight: 600; color: var(--primary);">Artículos Científicos</div>
+                </div>
+                <div style="background: var(--bg-cream); padding: 20px; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 28px; margin-bottom: 8px;">📷</div>
+                    <div style="font-size: 13px; font-weight: 600; color: var(--primary);">Evidencia Visual</div>
+                </div>
+                <div style="background: var(--bg-cream); padding: 20px; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 28px; margin-bottom: 8px;">💰</div>
+                    <div style="font-size: 13px; font-weight: 600; color: var(--primary);">Cotizaciones ROI</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 6: Timeline -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">6</div>
+                <h2>Línea de Tiempo de Actividades</h2>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-year">
+                    <div class="year-label">2022-2023</div>
+                    <div class="timeline-events">
+                        <div class="timeline-event" style="background: #E8F5E9; border-left-color: var(--primary);"><strong>Registro ICA:</strong> ~12 meses de trámites regulatorios para productos biológicos</div>
+                        <div class="timeline-event"><strong>Importación:</strong> Inventario inicial Green Universe - Biodiversal asume 100% del riesgo</div>
+                        <div class="timeline-event"><strong>Capacitación:</strong> Equipo técnico en protocolos GUA</div>
+                    </div>
+                </div>
+                <div class="timeline-year">
+                    <div class="year-label">2023</div>
+                    <div class="timeline-events">
+                        <div class="timeline-event" style="background: #E8F5E9; border-left-color: var(--primary);"><strong>Productos registrados ICA:</strong> Inicio operación comercial</div>
+                        <div class="timeline-event"><strong>Agosto:</strong> Inicio ensayo Flores Sunshine (rosas)</div>
+                        <div class="timeline-event"><strong>Semana 33:</strong> Primera aplicación bioestimulantes</div>
+                        <div class="timeline-event"><strong>Semana 41:</strong> Primer análisis fisicoquímico y microbiológico</div>
+                        <div class="timeline-event"><strong>Oct-Dic:</strong> Preparación temporada valentinos</div>
+                    </div>
+                </div>
+                <div class="timeline-year">
+                    <div class="year-label">2024</div>
+                    <div class="timeline-events">
+                        <div class="timeline-event"><strong>Enero:</strong> Temporada valentinos - medición producción</div>
+                        <div class="timeline-event"><strong>Febrero:</strong> Resultados 17.1% incremento documentado</div>
+                        <div class="timeline-event"><strong>Marzo:</strong> Asamblea de socios - informe de avances Biotech</div>
+                        <div class="timeline-event"><strong>Mar-May:</strong> Redacción artículo científico</div>
+                        <div class="timeline-event" style="background: #E3F2FD; border-left-color: #1976D2;"><strong>Continuo:</strong> Reuniones semanales con Daniel (socio operativo) + periódicas con España (Ignacio, Alejandra) + comunicación con Felipe Sardi</div>
+                        <div class="timeline-event"><strong>Jun-Ago:</strong> Expansión a nuevos clientes - ingreso a fincas importantes</div>
+                        <div class="timeline-event"><strong>Noviembre:</strong> Inicio ensayo Best Farms</div>
+                        <div class="timeline-event"><strong>Diciembre:</strong> Aplicaciones Best Farms (semanas 45-49)</div>
+                    </div>
+                </div>
+                <div class="timeline-year">
+                    <div class="year-label">2025</div>
+                    <div class="timeline-events">
+                        <div class="timeline-event"><strong>Ene-Feb:</strong> Continuación Best Farms (8 aplicaciones)</div>
+                        <div class="timeline-event"><strong>Marzo:</strong> Resultados Best Farms (+40% productividad)</div>
+                        <div class="timeline-event" style="background: #E8F5E9; border-left-color: var(--primary);"><strong>Logro importante:</strong> Ingreso de +47 fincas de uno de los grupos florícolas más importantes del mundo</div>
+                        <div class="timeline-event"><strong>2do semestre:</strong> Ensayos banano Urabá/Magdalena</div>
+                        <div class="timeline-event" style="background: #E3F2FD; border-left-color: #1976D2;"><strong>Continuo:</strong> Seguimiento semanal de indicadores, reuniones con socios, informes en asamblea de accionistas</div>
+                    </div>
+                </div>
+                <div class="timeline-year">
+                    <div class="year-label">2026</div>
+                    <div class="timeline-events">
+                        <div class="timeline-event"><strong>Ene-Mar:</strong> Consolidación de resultados - a pesar del logro en cobertura, conversión a ventas recurrentes no fue la esperada</div>
+                        <div class="timeline-event"><strong>Marzo:</strong> Asamblea de socios - presentación de escenarios y planificación responsable</div>
+                        <div class="timeline-event"><strong>Decisión:</strong> Evaluación de escenarios para ajuste operativo - basada en resultados de mercado, no en falta de esfuerzo</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 7: Investment Analysis -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">7</div>
+                <h2>Análisis de Inversión</h2>
+            </div>
+
+            <div class="investment-summary">
+                <h3 style="margin-bottom: 20px;">Inversión Total Estimada - Línea Biotech</h3>
+                <div class="investment-amount">~$1,754 millones COP</div>
+                <div class="investment-label">(Aproximadamente $435,000 USD) - *Cifras estimadas*</div>
+
+                <div style="background: rgba(255,255,255,0.1); border-radius: 12px; padding: 24px; margin-top: 30px;">
+                    <table style="width: 100%; color: white; font-size: 15px;">
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.2);">
+                            <td style="padding: 12px 0;"><span style="margin-right: 10px;">📦</span> Costos de venta acumulados (2023-2025)</td>
+                            <td style="padding: 12px 0; text-align: right; font-weight: 600;">~$2,148 millones COP</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.2);">
+                            <td style="padding: 12px 0;"><span style="margin-right: 10px;">💼</span> Gastos operativos de la unidad</td>
+                            <td style="padding: 12px 0; text-align: right; font-weight: 600;">~$329 millones COP</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.2);">
+                            <td style="padding: 12px 0;"><span style="margin-right: 10px;">📦</span> (-) Inventario restante disponible</td>
+                            <td style="padding: 12px 0; text-align: right; font-weight: 600;">~$903 millones COP</td>
+                        </tr>
+                        <tr style="background: rgba(255,255,255,0.15); border-radius: 8px;">
+                            <td style="padding: 16px 12px; font-weight: 700; font-size: 17px;">INVERSIÓN NETA REALIZADA</td>
+                            <td style="padding: 16px 12px; text-align: right; font-weight: 700; font-size: 20px;">~$1,754 millones COP<br><span style="font-size: 14px; opacity: 0.9;">(~$435,000 USD)</span></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="investment-details" style="margin-top: 30px;">
+                    <div class="investment-item">
+                        <span class="icon">📋</span>
+                        <span>Registro ICA: ~12 meses de trámites regulatorios</span>
+                    </div>
+                    <div class="investment-item">
+                        <span class="icon">👥</span>
+                        <span>6 investigadores de campo a tiempo completo</span>
+                    </div>
+                    <div class="investment-item">
+                        <span class="icon">🌎</span>
+                        <span>4 regiones de Colombia cubiertas</span>
+                    </div>
+                    <div class="investment-item">
+                        <span class="icon">🤝</span>
+                        <span>Trabajo conjunto con Green Universe (España)</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Trabajo Conjunto y Riesgo Compartido</h3>
+            <p style="margin-bottom: 16px; color: var(--text-medium);">Este esfuerzo fue realizado de manera conjunta entre <strong>Biodiversal y Green Universe</strong>. Ambas compañías comprometieron recursos significativos: Green Universe aportó su conocimiento técnico, productos y soporte científico desde España, mientras que Biodiversal desplegó la infraestructura comercial y el equipo de campo en Colombia. Biodiversal asumió el riesgo comercial del inventario importado:</p>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concepto</th>
+                            <th>Valor Estimado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Inventario total importado (a costo)</td>
+                            <td>~$903 millones COP</td>
+                        </tr>
+                        <tr>
+                            <td>Inventario total (valor comercial)</td>
+                            <td>~$1,328 millones COP</td>
+                        </tr>
+                        <tr>
+                            <td>Inventario actual vigente</td>
+                            <td>~$474 millones COP</td>
+                        </tr>
+                        <tr style="background: #FFEBEE;">
+                            <td><strong>Inventario vencido (pérdida absorbida)</strong></td>
+                            <td><strong>~$593 millones COP</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="margin-top: 12px; font-size: 13px; color: var(--text-light); font-style: italic;">
+                *La decisión de asumir inventario y realizar estas inversiones se tomó de manera conjunta entre Biodiversal y Green Universe, con expectativas razonables basadas en los resultados técnicos positivos de los ensayos de campo. Ambas empresas hicieron un esfuerzo arduo y sostenido para posicionar esta tecnología en el mercado colombiano.*
+            </p>
+
+            <h3>Inversión en Registro Regulatorio (ICA)</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Componente</th>
+                            <th>Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Duración del proceso</strong></td>
+                            <td>~12 meses de trámites</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Productos registrados</strong></td>
+                            <td>Unigreen S, Unigreen Cropamine, Unigreen F</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Documentación técnica</strong></td>
+                            <td>Fichas técnicas, hojas de seguridad, certificaciones</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Coordinación internacional</strong></td>
+                            <td>Con Green Universe (España) - Ignacio, Alejandra</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Inversión en Recursos Humanos</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Componente</th>
+                            <th>Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Técnicos de campo</strong></td>
+                            <td>6 investigadores a tiempo completo</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cobertura geográfica</strong></td>
+                            <td>4 regiones de Colombia</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Duración del programa</strong></td>
+                            <td>~3+ años (2022-2026 incluyendo registro ICA)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Capacitación técnica</strong></td>
+                            <td>Protocolos GUA, metodología científica</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Seguimiento con socios</strong></td>
+                            <td>Reuniones semanales con Daniel + periódicas con España</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Inversión en Desarrollo Científico</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Componente</th>
+                            <th>Valor Generado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Artículo científico</strong></td>
+                            <td>Publicable con ~40 referencias</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Análisis de laboratorio</strong></td>
+                            <td>Agrilab, UTADEO</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bases de datos</strong></td>
+                            <td>137 archivos Excel de campo</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Protocolos validados</strong></td>
+                            <td>7+ cultivos diferentes</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Conclusion Section -->
+        <div class="conclusion-section">
+            <h2>8. Conclusiones</h2>
+
+            <h3>Evidencia de Esfuerzo Adecuado</h3>
+            <div class="evidence-grid">
+                <div class="evidence-item">
+                    <div class="icon">🌎</div>
+                    <h4>Cobertura de Mercado</h4>
+                    <p>20+ clientes en 4 regiones</p>
+                </div>
+                <div class="evidence-item">
+                    <div class="icon">🔬</div>
+                    <h4>Rigor Científico</h4>
+                    <p>Artículo con ~40 referencias</p>
+                </div>
+                <div class="evidence-item">
+                    <div class="icon">🌱</div>
+                    <h4>Diversificación</h4>
+                    <p>8 tipos de cultivo evaluados</p>
+                </div>
+                <div class="evidence-item">
+                    <div class="icon">📈</div>
+                    <h4>Resultados Documentados</h4>
+                    <p>+17% rosas, +40% Best Farms</p>
+                </div>
+                <div class="evidence-item">
+                    <div class="icon">💰</div>
+                    <h4>Propuestas Comerciales</h4>
+                    <p>ROI 283.5% documentado</p>
+                </div>
+                <div class="evidence-item">
+                    <div class="icon">💵</div>
+                    <h4>Inversión Financiera</h4>
+                    <p>~$1,754M COP (~$435K USD) est.</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 40px;">Seguimiento Continuo y Comunicación</h3>
+            <p style="margin-bottom: 20px; color: var(--text-medium);">Durante todo el proceso se mantuvo comunicación constante con socios y stakeholders:</p>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 30px;">
+                <div style="background: #E3F2FD; padding: 20px; border-radius: 12px; border-left: 4px solid #1976D2;">
+                    <strong style="color: #1976D2;">Reuniones Semanales</strong>
+                    <p style="font-size: 14px; color: var(--text-medium); margin-top: 8px;">Con Daniel (socio operativo) para revisar avances y resultados de campo</p>
+                </div>
+                <div style="background: #E3F2FD; padding: 20px; border-radius: 12px; border-left: 4px solid #1976D2;">
+                    <strong style="color: #1976D2;">Coordinación con España</strong>
+                    <p style="font-size: 14px; color: var(--text-medium); margin-top: 8px;">Reuniones periódicas con Ignacio y Alejandra de Green Universe</p>
+                </div>
+                <div style="background: #E3F2FD; padding: 20px; border-radius: 12px; border-left: 4px solid #1976D2;">
+                    <strong style="color: #1976D2;">Informes a Socios</strong>
+                    <p style="font-size: 14px; color: var(--text-medium); margin-top: 8px;">Actualizaciones en asambleas de accionistas (no solo la más reciente)</p>
+                </div>
+                <div style="background: #E3F2FD; padding: 20px; border-radius: 12px; border-left: 4px solid #1976D2;">
+                    <strong style="color: #1976D2;">Retroalimentación Continua</strong>
+                    <p style="font-size: 14px; color: var(--text-medium); margin-top: 8px;">Seguimiento semanal de indicadores, ventas y resultados de ensayos</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 40px;">Esfuerzo Conjunto y Compromiso</h3>
+            <p style="margin-bottom: 20px; color: var(--text-medium);">Este proyecto fue un esfuerzo colaborativo entre Biodiversal y Green Universe:</p>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 30px;">
+                <div style="background: #E8F5E9; padding: 20px; border-radius: 12px; border-left: 4px solid var(--primary);">
+                    <strong style="color: var(--primary);">Trabajo Conjunto</strong>
+                    <p style="font-size: 14px; color: var(--text-medium); margin-top: 8px;">Green Universe aportó conocimiento técnico y productos; Biodiversal desplegó infraestructura comercial y equipo de campo</p>
+                </div>
+                <div style="background: #E8F5E9; padding: 20px; border-radius: 12px; border-left: 4px solid var(--primary);">
+                    <strong style="color: var(--primary);">~12 Meses Registro ICA</strong>
+                    <p style="font-size: 14px; color: var(--text-medium); margin-top: 8px;">Proceso regulatorio completo antes de poder comercializar</p>
+                </div>
+                <div style="background: #FFF3E0; padding: 20px; border-radius: 12px; border-left: 4px solid #F57C00;">
+                    <strong style="color: #F57C00;">~$593M COP Inventario Vencido</strong>
+                    <p style="font-size: 14px; color: var(--text-medium); margin-top: 8px;">Riesgo inherente a productos biológicos con vida útil limitada - decisión conjunta basada en expectativas razonables</p>
+                </div>
+                <div style="background: #E8F5E9; padding: 20px; border-radius: 12px; border-left: 4px solid var(--primary);">
+                    <strong style="color: var(--primary);">Ensayos Sin Costo para Clientes</strong>
+                    <p style="font-size: 14px; color: var(--text-medium); margin-top: 8px;">Productos proporcionados gratuitamente para demostrar eficacia de la tecnología</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 40px;">Valor Generado</h3>
+            <p style="margin-bottom: 20px; color: var(--text-medium);">El trabajo realizado deja un legado de:</p>
+            <ul style="color: var(--text-medium); padding-left: 24px; line-height: 2;">
+                <li><strong>Conocimiento científico</strong> validado para el mercado colombiano</li>
+                <li><strong>Protocolos replicables</strong> para futuros proyectos biotech</li>
+                <li><strong>Red de contactos</strong> en el sector agrícola</li>
+                <li><strong>Capacidad técnica</strong> desarrollada en el equipo</li>
+                <li><strong>Documentación</strong> que puede servir para otros propósitos comerciales</li>
+            </ul>
+
+            <div class="final-statement">
+                <strong>El esfuerzo conjunto de Biodiversal y Green Universe en la línea Biotech fue real, sostenido y profesional. La inversión de ~$1,754 millones COP, el equipo de 6 investigadores, la cobertura de 4 regiones y más de 20 clientes documentados demuestran un compromiso serio con el posicionamiento de esta tecnología en Colombia. La decisión de no continuar se basa en los resultados del mercado, no en falta de esfuerzo, inversión o seguimiento.</strong>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="company">Biodiversal S.A.S. BIC</p>
+            <p>NIT 901.179.541 | Bogotá, Colombia</p>
+            <p style="margin-top: 16px; opacity: 0.6;">Documento preparado: Marzo 2026 | Clasificación: Interno / Socios</p>
+        </div>
+    </footer>
+
+</body>
+</html>
